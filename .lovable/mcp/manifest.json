@@ -1,0 +1,119 @@
+{
+  "version": 1,
+  "sdk_version": "0.20.0",
+  "path": "/mcp",
+  "auth": {
+    "type": "none"
+  },
+  "mcp": {
+    "server": {
+      "name": "unseen-andhra-mcp",
+      "version": "0.1.0",
+      "title": "Unseen Andhra"
+    },
+    "tools": [
+      {
+        "name": "list_districts",
+        "title": "List districts",
+        "description": "List all Andhra Pradesh districts featured in Unseen Andhra with their taglines and descriptions.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {}
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "list_places",
+        "title": "List places",
+        "description": "List tourist places from Unseen Andhra, optionally filtered by district id, category, or hidden-gem status.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {
+            "district_id": {
+              "description": "Filter by district id (e.g. 'kadapa', 'nandyal', 'ntr').",
+              "type": "string"
+            },
+            "category": {
+              "description": "Filter by category (e.g. 'Heritage', 'Nature', 'Beach').",
+              "type": "string"
+            },
+            "hidden_only": {
+              "description": "If true, only return hidden gems.",
+              "type": "boolean"
+            },
+            "limit": {
+              "description": "Max results (default 50).",
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 200
+            }
+          }
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "get_place",
+        "title": "Get place details",
+        "description": "Fetch the full description, tags, coordinates, and image for a specific place by id.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "description": "The place id (e.g. 'srisailam', 'belum-caves')."
+            }
+          },
+          "required": ["id"]
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "search_places",
+        "title": "Search places",
+        "description": "Full-text search across place names, short descriptions, and long descriptions.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Search text — matches names and descriptions."
+            },
+            "limit": {
+              "description": "Max results (default 20).",
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50
+            }
+          },
+          "required": ["query"]
+        },
+        "outputSchema": null
+      }
+    ]
+  }
+}
